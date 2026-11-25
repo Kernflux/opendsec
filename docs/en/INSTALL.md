@@ -25,7 +25,7 @@ The script first checks each item, printing `[ok]` or `[x]`, and stops on any `[
 ```sh
 sudo -i                                                   # everything below as root
 apt update && apt install -y make git python3-venv
-curl -fsSL https://go.dev/dl/go1.27.3.linux-amd64.tar.gz | tar -C /usr/local -xz
+curl -fsSL https://go.dev/dl/go1.27.4.linux-amd64.tar.gz | tar -C /usr/local -xz
 git clone https://github.com/kernflux/opendsec && cd opendsec
 deploy/quickstart.sh
 ```

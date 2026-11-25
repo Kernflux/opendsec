@@ -108,7 +108,7 @@ backend opendsec_apiservers
 
 ```sh
 apt update && apt install -y make git
-curl -fsSL https://go.dev/dl/go1.27.3.linux-amd64.tar.gz | tar -C /usr/local -xz
+curl -fsSL https://go.dev/dl/go1.27.4.linux-amd64.tar.gz | tar -C /usr/local -xz
 export PATH=$PATH:/usr/local/go/bin
 git clone https://github.com/kernflux/opendsec && cd opendsec
 export OPENDSEC_OPS=/root/opendsec-ops

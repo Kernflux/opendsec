@@ -25,7 +25,7 @@
 ```sh
 sudo -i                                                   # 以下都以 root 执行
 apt update && apt install -y make git python3-venv
-curl -fsSL https://go.dev/dl/go1.27.3.linux-amd64.tar.gz | tar -C /usr/local -xz
+curl -fsSL https://go.dev/dl/go1.27.4.linux-amd64.tar.gz | tar -C /usr/local -xz
 git clone https://github.com/kernflux/opendsec && cd opendsec
 deploy/quickstart.sh
 ```

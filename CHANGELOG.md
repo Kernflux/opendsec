@@ -18,9 +18,17 @@ docs/OPERATIONS.md §6.4.
 - Contributions need a signed Contributor License Agreement (CLA.md).
 
 ### Security
+- Go 1.27.3 → 1.27.4 (`go.mod`), for GO-2026-6859: an HTTP/1 server whose
+  handler reads a `MaxBytesReader` body while setting response headers can
+  crash on a header race. OpenDsec's own code does not use `MaxBytesReader`,
+  so the exposure is small; build releases with 1.27.4.
+- `github.com/klauspost/compress` 1.19.1 → 1.20.2, for GO-2026-6865: a
+  zstd frame with two blocks could panic the decoder. Image import unpacks
+  zstd layers from registries a caller names, so a crafted image could crash
+  the node agent doing the import.
 - Go 1.27.2 → 1.27.3 (`go.mod`), for GO-2026-6809: crypto/x509 distrusts
   compromised intermediate certificates. OpenDsec's own TLS uses its
-  cluster CA, so the exposure was small; build releases with 1.27.3.
+  cluster CA, so the exposure was small.
 - `golang.org/x/net` 0.58.0 → 0.60.0. This fixes five HTTP/2 vulnerabilities
   that every gRPC server could reach: GO-2026-6603, -6610, -6611, -6612 and
   -6617 (memory exhaustion, CPU exhaustion, a server crash, a flow-control
